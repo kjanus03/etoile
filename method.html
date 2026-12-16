@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Étoile simulation works</title>
+<meta name="description" content="The numbers, tests and guesses behind the Étoile simulation.">
+<meta name="theme-color" content="#f3e9cf">
+<link rel="icon" href="./icon.png">
+  <script type="module" crossorigin src="./assets/method-BMCTL-rz.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/style-Dj09uhUW.js">
+  <link rel="stylesheet" crossorigin href="./assets/style-BQRSiBs9.css">
+</head>
+<body class="doc">
+<main>
+<a class="back" href="./">Back to the square</a>
+<header class="slab">
+  <h1>How it works</h1>
+</header>
+
+<p>At most roundabouts, cars on the ring have priority. At the Étoile, cars coming in do. The switch swaps the two rules and keeps the same drivers and arrivals.</p>
+<p id="finding"></p>
+
+<h2>The numbers</h2>
+<div class="scroll"><table>
+<thead><tr><th>What</th><th>Value</th><th>Status</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Ring</td><td>57 to 83 m from the centre</td><td><span class="tag measured">Measured</span></td><td>City kerb map, OpenStreetMap</td></tr>
+<tr><td>Avenues</td><td>12, with their lanes</td><td><span class="tag measured">Measured</span></td><td>City kerb map, OpenStreetMap</td></tr>
+<tr><td>Traffic on eight avenues</td><td>Hourly medians over 13 months</td><td><span class="tag measured">Measured</span></td><td><a href="https://opendata.paris.fr/explore/dataset/comptages-routiers-permanents/">City road sensors</a></td></tr>
+<tr><td>Traffic on Hoche, Carnot, Iéna and Kléber</td><td>What is missing from 110,000 vehicles a day</td><td><span class="tag estimate">Estimate</span></td><td>Daily total from <a href="https://fayolle.eu/2024/04/02/place-de-letoile-elargissement-de-lanneau-central/">the contractor</a>, split by me</td></tr>
+<tr><td>Who goes where</td><td>Fitted to the counts</td><td><span class="tag estimate">Estimate</span></td><td>I assume few U-turns and few trips to the very next avenue</td></tr>
+<tr><td>Vehicle mix</td><td>76% cars, 11% motorbikes, 10% vans and trucks, 3% buses</td><td><span class="tag measured">Measured</span></td><td>City cameras at Pont de l’Alma, 1.2 km away</td></tr>
+<tr><td>Traffic lights</td><td>80 s cycle, green 40 s in and 62 s out</td><td><span class="tag estimate">Estimate</span></td><td>Positions from the map, timings guessed</td></tr>
+<tr><td>Driver behaviour</td><td>Gaps, patience, braking</td><td><span class="tag estimate">Estimate</span></td><td>Tuned until the ring carried the counted traffic</td></tr>
+</tbody></table></div>
+
+<h2>The drivers</h2>
+<p>The ring has no painted lanes, so the model has none. Each driver knows their exit, takes the shortest way round, and steers for open road. They brake for the car in front and make room for cars with priority. After a few seconds of standing still, they push in.</p>
+<h3>Compared with a video</h3>
+<p>I tracked the cars in 14 seconds of <a href="https://commons.wikimedia.org/wiki/File:Insane_traffic_at_place_Charles-de-Gaulle_-_Flickr.webm">a 2011 video</a> by Chris Waits. Average speed was 15 km/h, close to the model. The angles don’t match: real drivers cut in towards the arch much harder than mine. In degrees inward from the circle:</p>
+<div class="scroll"><table id="video"></table></div>
+<p>The clip shows mostly cars arriving from Grande Armée, and the ring was 12 metres wider then. That explains some of the gap. When I made the model’s drivers pass closer to the arch, the angles stayed too small and the ring jammed.</p>
+<p>The clip is too short to show whether drivers steer for open space. <a href="https://eprints.qut.edu.au/136497">Studies of traffic without lanes</a> say they do, and the model can’t carry the real traffic without it.</p>
+
+<h2>Tests</h2>
+<p>I set the pass marks before tuning.</p>
+<div class="scroll"><table id="tests"></table></div>
+<p>The exit tests are easier than they look. Destinations are fitted to each day’s counts, so a pass mostly means that the ring keeps moving and few drivers miss their exit.</p>
+
+<h2>More traffic</h2>
+<figure>
+  <div class="legend"><span style="--c:#c8452f">Étoile rule</span><span style="--c:#2f6db5">Normal roundabout</span></div>
+  <div class="chart" id="chart"></div>
+  <figcaption>Cars out per minute, against multiples of today’s busiest hour. Simulated, average of three 20-minute runs.</figcaption>
+  <details><summary>Show the numbers</summary><div class="scroll"><table id="curve"></table></div></details>
+</figure>
+
+<h2>The same thing in SUMO</h2>
+<p id="sumo-note"></p>
+<div class="scroll"><table id="sumo"></table></div>
+<p>The real square works every morning, so people there must give and take in ways SUMO’s drivers don’t. SUMO agrees that the Étoile rule is worse. It can’t tell you by how much.</p>
+
+<h2>What’s missing</h2>
+<ul>
+<li>A count of cars on the ring. <a href="https://commons.wikimedia.org/wiki/File:Paris_-_Orthophotographie_-_2018_-_Place_Charles-de-Gaulle_02.jpg">A 2018 aerial photo</a> shows about 65, at an unknown hour.</li>
+<li>Any data above “busiest hour measured”. That part of the slider is a what-if.</li>
+<li>Good sensors everywhere. The city flagged 43% of the hours for cars arriving by the Champs-Élysées as invalid. The sensors for Champs-Élysées out, Mac-Mahon in, Wagram in and Foch cover only part of the 13 months. Two sensors for Grande Armée out differ by a factor of two.</li>
+<li>Queues. Sensors only count cars that got through, so real demand may be higher.</li>
+<li>Crashes, bikes, pedestrians and police.</li>
+</ul>
+
+<h2>Data and credits</h2>
+<ul>
+<li><a href="./data/hourly_counts.csv" download>Hourly counts (CSV)</a>, data from Ville de Paris, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a></li>
+<li>Map: Ville de Paris and <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, ODbL</li>
+<li><a href="https://github.com/kjanus03/etoile">Code on GitHub</a></li>
+<li>Drawn in Aseprite with <a href="https://github.com/with-pebbly/aseprite-ai-artist">Aseprite AI Artist</a>. Arch drawn after a photo by ZeusUpsistos, CC BY-SA 4.0</li>
+<li>Title sign drawn after <a href="https://commons.wikimedia.org/wiki/File:Plaque_Place_Charles_Gaulle_-_Paris_XVII_(FR75)_-_2026-07-04_-_1.jpg">a photo of the real one</a> by Chabe01, CC BY-SA 4.0</li>
+<li>Video: Chris Waits, CC BY 2.0. Aerial photo: IGN, Licence Ouverte</li>
+<li>Built with Claude</li>
+</ul>
+</main>
+</body>
+</html>
