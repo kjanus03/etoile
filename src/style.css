@@ -77,7 +77,10 @@ fieldset { border: 0; padding: 0; min-width: 0 }
 
 .links, .credit { position: absolute; bottom: 5px; font-size: 13.5px; line-height: 24px; z-index: 3; color: var(--ink); background: var(--paper); padding: 0 8px; border-radius: 3px }
 .links { left: 16px; display: flex; gap: 16px }
-.credit { right: 16px }
+.credit { right: 16px; display: flex; gap: 16px }
+.speed { display: flex; align-items: center; gap: 7px; cursor: pointer }
+.speed input { width: 88px; height: 24px; margin: 0; accent-color: var(--blue); cursor: pointer }
+.speed output { min-width: 20px; font-weight: 600; font-variant-numeric: tabular-nums }
 
 @media (max-width: 1020px) {
   .controls { grid-template-columns: auto 1fr; gap: 12px 24px }
@@ -99,7 +102,8 @@ fieldset { border: 0; padding: 0; min-width: 0 }
   .row { flex-wrap: wrap; gap: 0 12px }
   .marker span { display: none }
   .links, .credit { position: static; padding: 0 16px; background: none }
-  .links { padding-top: 10px; font-size: 15px; line-height: 32px } .credit { padding-bottom: 14px; line-height: 1.4 }
+  .links { padding-top: 10px; font-size: 15px; line-height: 32px } .credit { display: block; padding-bottom: 14px; line-height: 1.4 }
+  .speed { font-size: 15px } .speed input { width: 150px; height: 44px }
   .panel { position: fixed; inset: auto 0 0; width: auto; max-height: 62dvh; border-radius: 10px 10px 0 0; padding-bottom: calc(20px + env(safe-area-inset-bottom)) }
 }
 @media (max-width: 720px) and (orientation: landscape) { .stage { height: 100dvh } }

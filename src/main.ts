@@ -10,7 +10,6 @@ import { View, toScene } from './view.ts'
 import type { Frame } from './frame.ts'
 import type { Ask } from './worker.ts'
 
-const SPEED = 3 // times real speed
 const PEAK = 60 // slider position of the busiest measured hour
 const FIRST = 4, BUSIEST = 8, TOP = 2.5
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
@@ -35,6 +34,11 @@ function setTraffic() {
 let before = +slider.value
 slider.addEventListener('input', () => { if (+slider.value < before) ask({ trim: 0 }); before = +slider.value; setTraffic() })
 for (const r of document.querySelectorAll<HTMLInputElement>('input[name=rule]')) r.addEventListener('change', () => { if (r.checked) ask({ rule: r.value as Rule }) })
+
+let speed = 3 // times real speed
+const pace = $<HTMLInputElement>('speed')
+function setSpeed() { speed = +pace.value; $('times').textContent = `${speed}×`; pace.setAttribute('aria-valuetext', speed === 1 ? 'real speed' : `${speed} times real speed`) }
+pace.addEventListener('input', setSpeed); setSpeed() // browsers may restore an earlier position on reload
 
 // ---- markers and panels
 const markers = PANELS.map((p, i) => {
@@ -66,13 +70,13 @@ function layout() {
 }
 
 // ---- the clock: the worker stays a few steps ahead, the page draws in between two of them
-const AHEAD = 4, steps: Frame[] = []
+const AHEAD = 6, steps: Frame[] = []
 let asked = 0, last = 0, at = 0, shown = 0
 traffic.onmessage = ({ data }: MessageEvent<Frame>) => { steps.push(data); asked-- }
 function refill() { const n = AHEAD - steps.length - asked; if (n > 0) { asked += n; ask({ steps: n }) } }
 function frame(now: number) {
   requestAnimationFrame(frame)
-  at += (Math.min(0.1, (now - last) / 1000) * SPEED) / DT; last = now
+  at += (Math.min(0.1, (now - last) / 1000) * speed) / DT; last = now
   while (at >= 1 && steps.length > 1) { steps.shift(); at-- }
   at = Math.min(at, 1) // no step ready on a slow phone: the city runs slower, the picture stays smooth
   refill(); if (!steps.length) return

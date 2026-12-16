@@ -48,7 +48,10 @@
   </section>
   <aside id="panel" class="panel" hidden aria-live="polite"></aside>
   <nav class="links"><a href="./method.html">How it works</a><a href="https://github.com/kjanus03/etoile">Code and data</a></nav>
-  <p class="credit">3× real speed. Data: Ville de Paris, © OpenStreetMap contributors</p>
+  <div class="credit">
+    <label class="speed">Speed <input id="speed" type="range" min="1" max="5" step="1" value="3" aria-valuetext="3 times real speed"><output id="times" for="speed">3×</output></label>
+    <p>Data: Ville de Paris, © OpenStreetMap contributors</p>
+  </div>
   <noscript><p class="plaque title">This needs JavaScript. <a href="./method.html">Read how it works</a>.</p></noscript>
 </main>
 <script type="module" src="/src/main.ts"></script>
