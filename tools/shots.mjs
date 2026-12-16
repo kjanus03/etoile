@@ -7,7 +7,7 @@ for (const [name, w, h, dpr, touch] of [['desktop', 1440, 900, 1], ['laptop', 12
   p.on('console', (m) => m.type() === 'error' && console.log(name, m.text())); p.on('pageerror', (e) => console.log(name, e.message))
   await p.goto(url); await p.waitForSelector('body.ready'); await p.waitForTimeout(2500)
   await p.screenshot({ path: `${dir}/${name}.png` })
-  await p.locator('.marker').nth(2).click(); await p.waitForTimeout(200); await p.screenshot({ path: `${dir}/${name}-panel.png` })
+  await p.locator('#facts').click(); await p.locator('.others button').nth(1).click(); await p.waitForTimeout(200); await p.screenshot({ path: `${dir}/${name}-panel.png` })
   console.log(name, await p.evaluate(() => ({ overflow: document.documentElement.scrollWidth - innerWidth, doc: document.documentElement.scrollHeight, cars: document.getElementById('r-cars').textContent })))
   await c.close()
 }

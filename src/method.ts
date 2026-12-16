@@ -1,7 +1,5 @@
 import '@fontsource/barlow/latin-400.css'
 import '@fontsource/barlow/latin-600.css'
-import '@fontsource/barlow-condensed/latin-600.css'
-import '@fontsource/barlow-condensed/latin-700.css'
 import './style.css'
 import v from './data/validation.json' with { type: 'json' }
 import video from './data/video.json' with { type: 'json' }
@@ -39,10 +37,10 @@ function chart() {
   const line = (k: 'etoile' | 'normal') => v.curve.map((c, i) => `${i ? 'L' : 'M'}${X(c.scale).toFixed(1)} ${Y(c[k].out).toFixed(1)}`).join('')
   const ticks = [1, 1.5, 2, 2.5].filter((s) => s >= x0 && s <= x1)
   $('chart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart. The numbers are in the table below.">
-    ${[0, 40, 80, 120].map((o) => `<line x1="${L}" x2="${W - R}" y1="${Y(o)}" y2="${Y(o)}" stroke="${o ? '#e6ddc9' : '#8b8496'}"/><text x="${L - 8}" y="${Y(o) + 4}" text-anchor="end">${o}</text>`).join('')}
+    ${[0, 40, 80, 120].map((o) => `<line x1="${L}" x2="${W - R}" y1="${Y(o)}" y2="${Y(o)}" stroke="${o ? '#dcc79d' : '#94707a'}"/><text x="${L - 8}" y="${Y(o) + 4}" text-anchor="end">${o}</text>`).join('')}
     ${ticks.map((s) => `<text x="${X(s)}" y="${H - B + 20}" text-anchor="middle">${s === 1 ? 'Today' : `×${s}`}</text>`).join('')}
-    <line id="cross" y1="${T}" y2="${H - B}" stroke="#5d566e" visibility="hidden"/>
-    ${series.map(([k, c, name]) => `<path d="${line(k)}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/><g id="dots-${k}">${v.curve.map((p) => `<circle cx="${X(p.scale)}" cy="${Y(p[k].out)}" r="4" fill="${c}" stroke="#fbf6ea" stroke-width="2"/>`).join('')}</g><text class="name" x="${X(x1) + 10}" y="${Y(last[k].out) + 4}">${label(name)}</text>`).join('')}
+    <line id="cross" y1="${T}" y2="${H - B}" stroke="#463b5e" visibility="hidden"/>
+    ${series.map(([k, c, name]) => `<path d="${line(k)}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/><g id="dots-${k}">${v.curve.map((p) => `<circle cx="${X(p.scale)}" cy="${Y(p[k].out)}" r="4" fill="${c}" stroke="#f3e9cf" stroke-width="2"/>`).join('')}</g><text class="name" x="${X(x1) + 10}" y="${Y(last[k].out) + 4}">${label(name)}</text>`).join('')}
   </svg><div class="tip" hidden></div>`
   const box = $('chart'), svg = box.querySelector('svg')!, tip = box.querySelector<HTMLElement>('.tip')!, cross = $('cross')
   const hide = () => { tip.hidden = true; cross.setAttribute('visibility', 'hidden') }

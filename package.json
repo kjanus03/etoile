@@ -23,6 +23,6 @@
   },
   "dependencies": {
     "@fontsource/barlow": "^5.3.1",
-    "@fontsource/barlow-condensed": "^5.3.1"
+    "@fontsource/jersey-20": "^5.3.1"
   }
 }

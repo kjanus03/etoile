@@ -1,12 +1,11 @@
 import '@fontsource/barlow/latin-400.css'
 import '@fontsource/barlow/latin-600.css'
-import '@fontsource/barlow-condensed/latin-600.css'
-import '@fontsource/barlow-condensed/latin-700.css'
+import '@fontsource/jersey-20/latin-400.css'
 import './style.css'
 import { DT, type Rule } from './sim/sim.ts'
 import { level } from './sim/demand.ts'
 import { PANELS, type Panel } from './panels.ts'
-import { View, toScene } from './view.ts'
+import { SCENE, View, toScene } from './view.ts'
 import type { Frame } from './frame.ts'
 import type { Ask } from './worker.ts'
 
@@ -32,41 +31,50 @@ function setTraffic() {
   slider.style.setProperty('--at', `${v}%`)
 }
 let before = +slider.value
-slider.addEventListener('input', () => { if (+slider.value < before) ask({ trim: 0 }); before = +slider.value; setTraffic() })
-for (const r of document.querySelectorAll<HTMLInputElement>('input[name=rule]')) r.addEventListener('change', () => { if (r.checked) ask({ rule: r.value as Rule }) })
+slider.addEventListener('input', () => { if (+slider.value < before) ask({ trim: 0 }); before = +slider.value; $('was').textContent = ''; setTraffic() })
+for (const r of document.querySelectorAll<HTMLInputElement>('input[name=rule]')) r.addEventListener('change', () => {
+  if (r.checked) { ask({ rule: r.value as Rule }); $('was').textContent = `was ${$('r-speed').textContent} km/h` } // fair only while the traffic stays the same
+})
 
 let speed = 3 // times real speed
 const pace = $<HTMLInputElement>('speed')
 function setSpeed() { speed = +pace.value; $('times').textContent = `${speed}×`; pace.setAttribute('aria-valuetext', speed === 1 ? 'real speed' : `${speed} times real speed`) }
 pace.addEventListener('input', setSpeed); setSpeed() // browsers may restore an earlier position on reload
 
-// ---- markers and panels
-const markers = PANELS.map((p, i) => {
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'marker'; b.setAttribute('aria-label', `${p.title}. Open panel ${i + 1} of ${PANELS.length}`); b.setAttribute('aria-expanded', 'false')
-  b.innerHTML = `<i>${i + 1}</i><span>${p.short}</span>`
-  b.addEventListener('click', () => (open === p ? close() : show(p)))
-  $('markers').append(b); return b
-})
-let open: Panel | null = null
+// ---- the facts: one drawer, and a pin on the place it talks about
+const button = $('facts'), pin = $('pin'), main = document.querySelector('main')!
+let open: Panel | null = null, latest = PANELS[0]
 function show(p: Panel) {
-  open = p; const i = PANELS.indexOf(p)
-  panel.innerHTML = `<button type="button" class="close" aria-label="Close">×</button><h2 tabindex="-1"><i>${i + 1}</i>${p.title}</h2>${p.text.map((t) => `<p>${t}</p>`).join('')}<h3>${p.sources.length > 1 ? 'Sources' : 'Source'}</h3><ul>${p.sources.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join('')}</ul>`
-  panel.hidden = false; panel.querySelector('button')!.addEventListener('click', close); panel.querySelector('h2')!.focus({ preventScroll: true })
-  markers.forEach((m, k) => m.setAttribute('aria-expanded', String(k === i)))
+  open = latest = p
+  panel.innerHTML = `<button type="button" class="close" aria-label="Close"></button><h2 tabindex="-1">${p.title}</h2>${p.text.map((t) => `<p>${t}</p>`).join('')}<h3>${p.sources.length > 1 ? 'Sources' : 'Source'}</h3><ul>${p.sources.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join('')}</ul><div class="others">${PANELS.filter((o) => o !== p).map((o) => `<button type="button" data-id="${o.id}">${o.title}</button>`).join('')}</div>`
+  panel.hidden = false; panel.scrollTop = 0; main.classList.add('open'); button.setAttribute('aria-expanded', 'true')
+  panel.querySelector('h2')!.focus({ preventScroll: true }); layout()
 }
-function close() { if (!open) return; const i = PANELS.indexOf(open); open = null; panel.hidden = true; markers.forEach((m) => m.setAttribute('aria-expanded', 'false')); markers[i].focus({ preventScroll: true }) }
+function close() { if (!open) return; open = null; panel.hidden = true; main.classList.remove('open'); button.setAttribute('aria-expanded', 'false'); button.focus({ preventScroll: true }); layout() }
+button.addEventListener('click', () => (open ? close() : show(latest)))
+panel.addEventListener('click', (e) => {
+  const b = (e.target as Element).closest('button'); if (!b) return
+  const next = PANELS.find((p) => p.id === b.dataset.id); if (next) show(next); else close()
+})
 addEventListener('keydown', (e) => { if (e.key === 'Escape') close() })
 
+const RING = 374 // scene pixels from the top of the ring to the bottom
+let fitted = ''
 function layout() {
-  const box = stage.getBoundingClientRect(), c = controls.getBoundingClientRect(), title = document.querySelector('.title')!.getBoundingClientRect()
-  const free = Math.min(box.bottom, c.top) - box.top
-  view.resize(free)
-  markers.forEach((m, i) => {
-    const { angle, r } = PANELS[i].at, a = (angle * Math.PI) / 180, p = toScene(r * Math.cos(a), r * Math.sin(a)), q = view.place(p.x, p.y)
-    const x = Math.max(26, Math.min(box.width - 26, q.x)); let y = Math.max(26, Math.min(free - 26, q.y))
-    if (title.bottom > box.top && x < title.right + 24 && y < title.bottom - box.top + 24) y = title.bottom - box.top + 30
-    m.style.left = `${x}px`; m.style.top = `${box.top + y}px`; m.classList.toggle('flip', x > box.width - 170)
-  })
+  const box = stage.getBoundingClientRect(), top = controls.getBoundingClientRect().top, corner = document.querySelector('.title')!.getBoundingClientRect()
+  const free = Math.min(box.bottom, top) - box.top, size = [box.width, box.height, free, devicePixelRatio].join()
+  main.style.setProperty('--bar', `${Math.max(0, box.bottom - top)}px`)
+  if (size !== fitted) {
+    fitted = size
+    // The view rounds its scale up, which can cut the ring. If one step smaller still fills the page, ask for that.
+    const step = Math.floor((free * devicePixelRatio) / RING + 0.35), cut = step * RING > free * devicePixelRatio * 1.05
+    view.resize(cut && main.clientWidth * devicePixelRatio <= SCENE.w * (step - 1) ? (RING * (step - 0.4)) / devicePixelRatio : free)
+  }
+  pin.hidden = !open; if (!open) return
+  const { angle, r } = open.at, a = (angle * Math.PI) / 180, p = toScene(r * Math.cos(a), r * Math.sin(a)), q = view.place(p.x, p.y)
+  let x = Math.max(16, Math.min(box.width - 16, q.x)); const y = Math.max(34, Math.min(free - 6, q.y))
+  if (corner.bottom > box.top && y < button.getBoundingClientRect().bottom - box.top + 34) x = Math.max(x, corner.right + 20)
+  pin.style.left = `${Math.round(x)}px`; pin.style.top = `${Math.round(box.top - main.getBoundingClientRect().top + y)}px`
 }
 
 // ---- the clock: the worker stays a few steps ahead, the page draws in between two of them

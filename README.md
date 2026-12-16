@@ -1,6 +1,6 @@
 # Étoile
 
-Simulation of Europe's biggest roundabout, the one around the Arc de Triomphe. Built on the city's traffic counts.
+Rush hour at the Arc de Triomphe, Paris. A traffic simulation built on the city's counts.
 
 **https://kjanus03.github.io/etoile/**
 
@@ -28,8 +28,9 @@ npm run dev
 ## What is where
 
 - `src/sim/` is the traffic model, `src/worker.ts` runs it in the page.
-- `src/view.ts` draws it, `src/panels.ts` holds the panels, `src/method.ts` fills in the method page.
+- `src/view.ts` draws it, `src/panels.ts` holds the five facts, `src/method.ts` fills in the method page.
 - `art/` has the Aseprite files and the scripts that draw the scene from the map.
+- `tools/plaque.py` draws the street sign in the title.
 - `tools/video/` tracks cars in a video.
 - `sumo/` runs the same counts in SUMO.
 
@@ -39,6 +40,7 @@ The files in `data/` and `src/data/traffic.json` contain data from **Ville de Pa
 
 - Video measured in `tools/video/`: [Insane traffic at place Charles-de-Gaulle](https://commons.wikimedia.org/wiki/File:Insane_traffic_at_place_Charles-de-Gaulle_-_Flickr.webm) by Chris Waits, CC BY 2.0
 - Aerial photo used as a check: [IGN, 2018](https://commons.wikimedia.org/wiki/File:Paris_-_Orthophotographie_-_2018_-_Place_Charles-de-Gaulle_02.jpg), Licence Ouverte
+- Title sign drawn after [a photo of the real one](https://commons.wikimedia.org/wiki/File:Plaque_Place_Charles_Gaulle_-_Paris_XVII_%28FR75%29_-_2026-07-04_-_1.jpg) by Chabe01, CC BY-SA 4.0
 - Drawn in Aseprite with [Aseprite AI Artist](https://github.com/with-pebbly/aseprite-ai-artist)
-- Fonts: Barlow and Barlow Condensed, SIL Open Font Licence
+- Fonts: Barlow and Jersey 20, SIL Open Font Licence
 - Built with Claude

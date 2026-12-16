@@ -3,7 +3,7 @@ import { chromium } from '@playwright/test'
 import { readFileSync, writeFileSync } from 'node:fs'
 const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1200, height: 630 } })
 await p.goto(process.argv[2] + '#debug'); await p.waitForSelector('body.ready')
-await p.addStyleTag({ content: `.controls, .markers, .links, .credit { display: none !important } .title { width: 400px !important; left: 28px !important; top: 28px !important; padding: 22px 26px 24px !important } h1 { font-size: 42px !important } .title p { font-size: 21px !important }` })
+await p.addStyleTag({ content: `.controls, .facts, .credit { display: none !important } .corner { --p: 3px !important; left: 28px !important; top: 24px !important } .title p { font-size: 23px !important; line-height: 29px !important; padding: 6px 0 9px !important }` })
 await p.evaluate(() => { window.ask({ level: [8, 1.6], skip: 1800 }); window.view.resize(630) })
 await p.waitForTimeout(12000); await p.screenshot({ path: 'public/share.png' })
 const art = readFileSync('art/layers/arch.png').toString('base64')
