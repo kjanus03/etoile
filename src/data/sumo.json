@@ -1,0 +1,72 @@
+{
+ "version": "1.29.0",
+ "seeds": 3,
+ "minutes": 30,
+ "rows": [
+  {
+   "scale": 0.1,
+   "etoile": {
+    "out": 10.9,
+    "speed": 20.2,
+    "cars": 4.0
+   },
+   "normal": {
+    "out": 10.9,
+    "speed": 41.9,
+    "cars": 1.9
+   }
+  },
+  {
+   "scale": 0.25,
+   "etoile": {
+    "out": 0.2,
+    "speed": 0.0,
+    "cars": 35.8
+   },
+   "normal": {
+    "out": 27.0,
+    "speed": 39.4,
+    "cars": 4.9
+   }
+  },
+  {
+   "scale": 0.6,
+   "etoile": {
+    "out": 0.1,
+    "speed": 0.0,
+    "cars": 32.0
+   },
+   "normal": {
+    "out": 45.9,
+    "speed": 21.0,
+    "cars": 39.4
+   }
+  },
+  {
+   "scale": 1,
+   "etoile": {
+    "out": 0.0,
+    "speed": 0.0,
+    "cars": 38.6
+   },
+   "normal": {
+    "out": 68.6,
+    "speed": 24.8,
+    "cars": 20.1
+   }
+  },
+  {
+   "scale": 1.4,
+   "etoile": {
+    "out": 0.0,
+    "speed": 0.0,
+    "cars": 34.3
+   },
+   "normal": {
+    "out": 59.0,
+    "speed": 12.6,
+    "cars": 48.6
+   }
+  }
+ ]
+}

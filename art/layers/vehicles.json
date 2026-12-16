@@ -1,0 +1,1 @@
+{"headings": 32, "types": {"car": {"w": 22, "h": 20, "ax": 11.0, "ay": 12.4, "colours": 6}, "motorbike": {"w": 12, "h": 14, "ax": 6.0, "ay": 8.68, "colours": 4}, "van": {"w": 28, "h": 26, "ax": 14.0, "ay": 16.12, "colours": 4}, "bus": {"w": 48, "h": 44, "ax": 24.0, "ay": 27.28, "colours": 2}}}

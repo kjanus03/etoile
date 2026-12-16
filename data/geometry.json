@@ -1,0 +1,119 @@
+{
+ "source": [
+  "plan-de-voirie-trottoirs, opendata.paris.fr (ODbL)",
+  "OpenStreetMap, read 16 Dec 2026 (ODbL)"
+ ],
+ "centre": {
+  "lat": 48.87378,
+  "lon": 2.29504
+ },
+ "radius_m": {
+  "old_inner_kerb": 45,
+  "bollard_ring_since_2024": 57,
+  "outer_kerb": 83
+ },
+ "speed_limit_kmh": {
+  "ring": 30,
+  "champs_elysees": 50,
+  "foch": 50,
+  "grande_armee": 50,
+  "other_avenues": 30
+ },
+ "angle_note": "degrees counter-clockwise from east, at the ring centre line",
+ "avenues": [
+  {
+   "name": "Friedland",
+   "angle": 4.8,
+   "lanes_in": 2,
+   "lanes_out": 2,
+   "note": ""
+  },
+  {
+   "name": "Hoche",
+   "angle": 31.9,
+   "lanes_in": 2,
+   "lanes_out": 2,
+   "note": ""
+  },
+  {
+   "name": "Wagram",
+   "angle": 64.5,
+   "lanes_in": 2,
+   "lanes_out": 2,
+   "note": "bus lane outbound"
+  },
+  {
+   "name": "Mac-Mahon",
+   "angle": 97.6,
+   "lanes_in": 2,
+   "lanes_out": 1,
+   "note": "one-way in; outbound lane is bus and bike only"
+  },
+  {
+   "name": "Carnot",
+   "angle": 124.0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "note": ""
+  },
+  {
+   "name": "Grande Armee",
+   "angle": 154.3,
+   "lanes_in": null,
+   "lanes_out": null,
+   "note": "8 lanes in total, bus lanes both ways"
+  },
+  {
+   "name": "Foch",
+   "angle": 183.7,
+   "lanes_in": 2,
+   "lanes_out": 2,
+   "note": ""
+  },
+  {
+   "name": "Victor Hugo",
+   "angle": 211.9,
+   "lanes_in": 2,
+   "lanes_out": 2,
+   "note": ""
+  },
+  {
+   "name": "Kleber",
+   "angle": 244.8,
+   "lanes_in": 2,
+   "lanes_out": 2,
+   "note": ""
+  },
+  {
+   "name": "Iena",
+   "angle": 277.0,
+   "lanes_in": 2,
+   "lanes_out": 2,
+   "note": ""
+  },
+  {
+   "name": "Marceau",
+   "angle": 303.7,
+   "lanes_in": 1,
+   "lanes_out": 3,
+   "note": "one-way out; inbound lane is bus and bike only"
+  },
+  {
+   "name": "Champs-Elysees",
+   "angle": 333.8,
+   "lanes_in": null,
+   "lanes_out": null,
+   "note": "8 lanes in total"
+  }
+ ],
+ "traffic_lights_m_from_centre": {
+  "inbound_stop": [
+   120,
+   123
+  ],
+  "outbound_stop": [
+   112,
+   116
+  ]
+ }
+}

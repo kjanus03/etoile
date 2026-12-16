@@ -1,0 +1,9 @@
+node_modules
+dist
+data/raw
+test-results
+__pycache__
+*.log
+*.webm
+cam.json
+obs.npy

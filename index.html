@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Place de l’Étoile: simulation of Europe’s biggest roundabout</title>
+<meta name="description" content="Simulation of Europe’s biggest roundabout, built on real traffic counts.">
+<meta name="theme-color" content="#1d3f7c">
+<link rel="icon" href="./icon.png">
+<link rel="canonical" href="https://kjanus03.github.io/etoile/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Place de l’Étoile">
+<meta property="og:description" content="Simulation of Europe’s biggest roundabout.">
+<meta property="og:url" content="https://kjanus03.github.io/etoile/">
+<meta property="og:image" content="https://kjanus03.github.io/etoile/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="app">
+<main>
+  <div id="stage" class="stage" role="img" aria-label="Pixel-art view of the Arc de Triomphe and the ring around it, with traffic moving">
+    <canvas></canvas><canvas></canvas><canvas></canvas>
+  </div>
+  <div id="markers" class="markers"></div>
+  <header class="plaque title">
+    <h1>Place de l’Étoile</h1>
+    <p>Simulation of Europe’s biggest roundabout.</p>
+  </header>
+  <section id="controls" class="plaque controls" aria-label="Controls">
+    <fieldset class="rule">
+      <legend>Who goes first</legend>
+      <div class="switch">
+        <label><input type="radio" name="rule" value="etoile" checked><span><b>Étoile rule</b><small>cars coming in</small></span></label>
+        <label><input type="radio" name="rule" value="normal"><span><b>Normal roundabout</b><small>cars on the ring</small></span></label>
+      </div>
+    </fieldset>
+    <div class="traffic">
+      <div class="row"><label for="traffic">Traffic</label><output id="level" for="traffic"></output></div>
+      <div class="track"><input id="traffic" type="range" min="0" max="100" step="1" value="60"><i class="mark" aria-hidden="true"></i></div>
+      <div class="ticks" aria-hidden="true"><span>4 am</span><span class="peak">busiest hour measured</span><span>×2.5</span></div>
+    </div>
+    <dl class="readout">
+      <div><dt>Cars on the ring</dt><dd id="r-cars">0</dd></div>
+      <div><dt>Average speed</dt><dd><span id="r-speed">0</span> <small>km/h</small></dd></div>
+      <div><dt>Got out in the last minute</dt><dd id="r-out">0</dd></div>
+    </dl>
+  </section>
+  <aside id="panel" class="panel" hidden aria-live="polite"></aside>
+  <nav class="links"><a href="./method.html">How it works</a><a href="https://github.com/kjanus03/etoile">Code and data</a></nav>
+  <p class="credit">3× real speed. Data: Ville de Paris, © OpenStreetMap contributors</p>
+  <noscript><p class="plaque title">This needs JavaScript. <a href="./method.html">Read how it works</a>.</p></noscript>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
